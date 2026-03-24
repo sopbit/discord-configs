@@ -1,0 +1,164 @@
+/* 
+ * Adaptive Discord Theme (refactored)
+ * - Keeps your original layout/aesthetic
+ * - Fixes font globally
+ * - Makes colors adapt to Discord theme
+ */
+
+/* ===== IMPORTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&display=swap');
+@import url('https://discord-custom-covers.github.io/usrbg/dist/usrbg.css');
+
+/* ===== FONT (FORCED) ===== */
+* {
+	font-family: 'Karla', sans-serif !important;
+}
+
+code, pre {
+	font-family: Consolas, monospace !important;
+}
+
+/* ===== ROOT ===== */
+:root {
+	--font-primary: 'Karla', sans-serif;
+	--font-display: var(--font-primary) !important;
+
+	--avatar-size: 32px;
+
+	--background-image: url('https://i.imgur.com/7SbtKvw.png');
+	--home-image: url('https://i.imgur.com/233d55Y.gif');
+
+	/* Adaptive colors */
+	--accent: var(--brand-experiment);
+	--accent-strong: var(--brand-experiment-560, var(--brand-experiment));
+
+	--surface-primary: var(--background-primary);
+	--surface-secondary: var(--background-secondary);
+	--surface-tertiary: var(--background-tertiary);
+
+	--text-main: var(--text-normal);
+	--text-dim: var(--text-muted);
+
+	--glass-light: rgba(255, 255, 255, 0.05);
+	--glass-strong: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== BASE BACKGROUND ===== */
+body {
+	background: var(--background-image) center/cover no-repeat;
+}
+
+#app-mount {
+	background: transparent;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+	width: 14px !important;
+}
+
+::-webkit-scrollbar-thumb {
+	border-radius: 8px !important;
+	background-color: var(--accent) !important;
+}
+
+/* ===== TITLEBAR ===== */
+div[class*="typeWindows-"]::after {
+	font-size: 14px;
+	color: var(--text-dim);
+}
+
+/* ===== TOOLBAR ICONS ===== */
+section div[class^="toolbar"]>div[role] {
+	width: 28px;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+section div[class^="toolbar"]>div[role] svg {
+	width: 22px;
+}
+
+/* ===== GUILDS ===== */
+.wrapper-28eC3z,
+[data-list-id='guildsnav'] [data-dnd-name] > div,
+[data-list-id='guildsnav'] svg[width="48"] {
+	width: 40px;
+	height: 40px;
+}
+
+/* ===== SIDEBAR ===== */
+div[class^="sidebar-"],
+.container-2o3qEW {
+	background-color: color-mix(in srgb, var(--surface-secondary) 80%, transparent);
+}
+
+/* ===== CHAT ===== */
+div[class^='chat'] {
+	background: transparent;
+}
+
+div[class^="container-"][id^="chat-messages-"] {
+	background-color: color-mix(in srgb, var(--surface-primary) 85%, transparent);
+	border-radius: 6px;
+}
+
+/* ===== AVATARS ===== */
+div[id^="chat-messages-"]>div>[class^="avatar-"] {
+	width: var(--avatar-size);
+	height: var(--avatar-size);
+}
+
+/* ===== MESSAGE BUTTONS ===== */
+div[id^="chat-messages-"]>div[class^="buttonContainer-"] {
+	transform: scale(.85);
+}
+
+/* ===== INPUT ===== */
+div[class^="channelTextArea-"] {
+	background: transparent;
+	box-shadow: inset 0 0 0 2px var(--glass-light);
+	border-radius: 6px;
+}
+
+/* ===== MENTIONS ===== */
+.mention {
+	color: var(--accent) !important;
+	background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+	padding: 3px 5px;
+	border-radius: 5px;
+}
+
+/* ===== HOVER STATES ===== */
+*:hover {
+	--background-modifier-hover: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* ===== CODEBLOCKS ===== */
+pre code.hljs {
+	background-color: var(--glass-light);
+	color: var(--text-main);
+	padding: 1em;
+	border-radius: 6px;
+}
+
+code.inline {
+	background: var(--glass-light);
+	color: var(--text-main);
+	padding: 0.3em 0.6em;
+	border-radius: 4px;
+}
+
+/* ===== PANELS ===== */
+div[class^='sidebar-']>section {
+	background-color: color-mix(in srgb, var(--surface-secondary) 75%, transparent);
+	border-radius: 8px;
+}
+
+/* ===== OPTIONAL DEPTH ===== */
+div[class^="container-"] {
+	box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+	border-radius: 8px;
+}
